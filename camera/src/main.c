@@ -11,6 +11,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "camera.h"
 #include "simple_yaml.h"
 
@@ -53,6 +57,11 @@ static camera_config_t load_config(const char *path)
 
 int main(int argc, char **argv)
 {
+#ifdef _WIN32
+    // 源码是 UTF-8，把控制台也切到 UTF-8，中文才不乱码
+    SetConsoleOutputCP(65001);
+#endif
+
     const char *config_path = (argc > 1) ? argv[1] : "config/camera.yaml";
 
     camera_config_t cfg = load_config(config_path);

@@ -2,7 +2,11 @@
 #define CAMERA_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
+#include "GXDef.h"
+/* GXDef.h 里这个枚举只写了 enum 标签没写 typedef 别名，C 下补一下 */
+typedef enum GX_WINDOWS_ID GX_WINDOWS_ID;
 #include "GxIAPI.h"
 
 /* 从 yaml 读出来的相机参数 */

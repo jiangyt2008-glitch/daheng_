@@ -25,28 +25,31 @@ daheng_/
 1. 打开大恒官网 https://www.daheng-imaging.com/ ，进“下载中心”，选
    Galaxy 系列 SDK（页面上那排接口 aXPress / 2.5GigE / GigE / USB3.0 / 5GigE /
    10GigE / USB2.0 对应的那个就是全接口版），下 Windows 版。
-2. 安装完默认在 `C:\Program Files\Daheng Imaging\GalaxySDK`，
-   里面有 `Inc`（头文件）、`APIDll\Win64`（GxIAPI.dll / .lib）。
+2. 安装完默认在 `C:\Program Files\Daheng Imaging\GalaxySDK`：
+   - 头文件：`Development\VC SDK\inc\GxIAPI.h`
+   - 库：`Development\VC SDK\lib\x64\GxIAPI.lib`
+   - dll：`APIDll\Win64\GxIAPI.dll`
 
-## 二、编译（Windows）
+## 二、编译（Windows / MinGW）
 
-先装好 CMake（VS 里自带）和 Visual Studio 的 C++ 工具。
+需要 CMake 和 MinGW gcc（PowerShell 里敲 `cmake --version`、`gcc --version` 能出版本就行）。
 
-在 `daheng_` 目录里：
+在 `D:\code\daheng_` 目录里：
 
 ```
-cmake -S camera -B camera/build -G "Visual Studio 17 2022" ^
-  -DGALAXY_INCLUDE_DIR="C:/Program Files/Daheng Imaging/GalaxySDK/Inc" ^
-  -DGALAXY_LIB_DIR="C:/Program Files/Daheng Imaging/GalaxySDK/APIDll/Win64"
+cmake -S camera -B camera/build -G "MinGW Makefiles" `
+  -DGALAXY_INCLUDE_DIR="C:/Program Files/Daheng Imaging/GalaxySDK/Development/VC SDK/inc" `
+  -DGALAXY_LIB_DIR="C:/Program Files/Daheng Imaging/GalaxySDK/Development/VC SDK/lib/x64" `
+  -DGALAXY_DLL="C:/Program Files/Daheng Imaging/GalaxySDK/APIDll/Win64/GxIAPI.dll"
 
-cmake --build camera/build --config Release
+cmake --build camera/build
 ```
 
-路径以你机器上实际的为准，SDK 里 `GxIAPI.lib` 在哪一层就写哪一层。
+路径以你机器上实际的为准，SDK 里 `GxIAPI.h`、`GxIAPI.lib` 在哪一层就写哪一层。
 
 ## 三、运行
 
-在 `camera/build/Release` 下：
+在 `camera/build` 下：
 
 ```
 daheng_camera.exe

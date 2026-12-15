@@ -143,7 +143,8 @@ void camera_apply_config(GX_DEV_HANDLE dev, const camera_config_t *cfg)
 
     // 帧率：先允许手动帧率，再设值
     print_status("启用帧率控制",
-                 GXSetBool(dev, GX_BOOL_ACQUISITION_FRAME_RATE_ENABLE, true), &err);
+                 GXSetEnum(dev, GX_ENUM_ACQUISITION_FRAME_RATE_MODE,
+                           GX_ACQUISITION_FRAME_RATE_MODE_ON), &err);
     print_status("设置帧率",
                  GXSetFloat(dev, GX_FLOAT_ACQUISITION_FRAME_RATE, (double)cfg->frame_rate), &err);
 
