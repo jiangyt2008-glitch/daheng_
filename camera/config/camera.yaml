@@ -1,0 +1,10 @@
+# 大恒相机连续采集参数
+# 单位：曝光微秒，增益 dB，帧率 fps
+
+device_index: "1"     # 第几台设备，从 1 开始
+exposure_time: 20000  # 曝光 20 ms
+gain: 0.0             # 增益
+frame_rate: 10.0      # 目标帧率
+run_seconds: 5        # 连续采集跑几秒
+save_frames: 10       # 保存前多少帧为 pgm
+save_dir: "frames"    # 存图目录
